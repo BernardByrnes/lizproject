@@ -1,0 +1,65 @@
+extends layout
+
+block content
+  .container.mt-5
+    h2.text-center.mb-4 📈 Chick Request Updates
+
+    if stats
+      .row.mb-4
+        .col-md-3
+          .card.text-center
+            .card-body
+              h5.card-title Total
+              p.display-6= stats.total
+        .col-md-3
+          .card.text-center
+            .card-body
+              h5.card-title Pending
+              p.display-6.text-warning= stats.pending
+        .col-md-3
+          .card.text-center
+            .card-body
+              h5.card-title Approved
+              p.display-6.text-success= stats.approved
+        .col-md-3
+          .card.text-center
+            .card-body
+              h5.card-title Rejected
+              p.display-6.text-danger= stats.rejected
+      .row.mb-4
+        .col-md-6
+          .card.text-center
+            .card-body
+              h6.card-title Layers
+              p.fs-3= stats.byType.layer
+        .col-md-6
+          .card.text-center
+            .card-body
+              h6.card-title Broilers
+              p.fs-3= stats.byType.broiler
+
+    h4.mt-4 Recent Requests
+    if requests && requests.length
+      table.table.table-striped
+        thead
+          tr
+            th #
+            th Farmer
+            th Type
+            th Qty
+            th Status
+            th Date
+        tbody
+          each r, i in requests
+            tr
+              td #{i + 1}
+              td #{r.farmerId ? r.farmerId.fullname : 'N/A'}
+              td #{r.chicktype}
+              td #{r.quantity}
+              td #{r.status}
+              - const dateVal = r.createdAt || r.dateoforder
+              td #{dateVal ? new Date(dateVal).toLocaleDateString() : 'N/A'}
+    else
+      p.text-muted No requests yet.
+
+    a.btn.btn-secondary.mt-3(href=`/salesagent/${salesagentId}/dashboard`) Back to Dashboard

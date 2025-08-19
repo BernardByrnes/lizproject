@@ -1,0 +1,25 @@
+extends layout
+block content
+    .container.mt-5
+        h2 Chick Request Statistics
+        .row
+            .col-md-12
+                if requests && requests.length > 0
+                    table.table.table-striped
+                        thead
+                            tr
+                                th Farmer
+                                th Chick Type
+                                th Quantity
+                                th Status
+                                th Date
+                        tbody
+                            each request in requests
+                                tr
+                                    td= request.farmerId ? request.farmerId.fullname : 'N/A'
+                                    td= request.chicktype
+                                    td= request.quantity
+                                    td= request.status
+                                    td= request.createdAt ? new Date(request.createdAt).toLocaleDateString() : 'N/A'
+                else
+                    .alert.alert-info No requests found.

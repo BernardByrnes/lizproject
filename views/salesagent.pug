@@ -1,0 +1,36 @@
+extends layout
+block content
+    .container.mt-5
+        .row.justify-content-center
+            .col-md-6
+                .card
+                    .card-header
+                        h3.text-center Sales Agent Registration
+                    .card-body
+                        form(action="/salesagent" method="POST")
+                            .mb-3
+                                label.form-label(for='fullname') Full Name
+                                input#fullname.form-control(type='text' name='fullname' required)
+                            
+                            .mb-3
+                                label.form-label(for='phonenumber') Phone Number
+                                input#phonenumber.form-control(type='tel' name='phonenumber' required)
+                            
+                            .mb-3
+                                label.form-label(for='email') Email
+                                input#email.form-control(type='email' name='email' required)
+                            
+                            .mb-3
+                                label.form-label(for='nin') NIN Number
+                                input#nin.form-control(type='text' name='nin' required)
+                            
+                            .mb-3
+                                label.form-label(for='assignedarea') Assigned Area
+                                input#assignedarea.form-control(type='text' name='assignedarea' required)
+                            
+                            .mb-3
+                                label.form-label(for='password') Password
+                                input#password.form-control(type='password' name='password' minlength='6' required)
+                            
+                            .d-grid
+                                button.btn.btn-primary(type='submit') Register

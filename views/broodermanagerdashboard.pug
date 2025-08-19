@@ -1,0 +1,31 @@
+extends layout
+block content
+    .container.mt-5
+        h2 Brooder Manager Dashboard
+        .row
+            .col-md-12
+                .card
+                    .card-header
+                        h4 Welcome, #{manager.fullname}
+                    .card-body
+                        .row
+                            .col-md-4
+                                .card.text-center
+                                    .card-body
+                                        h5.card-title Approve Requests
+                                        p.card-text Manage chick requests from farmers
+                                        a.btn.btn-primary(href="/approverequests") View Requests
+                            
+                            .col-md-4
+                                .card.text-center
+                                    .card-body
+                                        h5.card-title View Reports
+                                        p.card-text View statistics and reports
+                                        a.btn.btn-success(href="/viewstats") View Reports
+                            
+                            .col-md-4
+                                .card.text-center
+                                    .card-body
+                                        h5.card-title Manage Stock
+                                        p.card-text Manage chick inventory
+                                        a.btn.btn-info(href="/managestock") Manage Stock
